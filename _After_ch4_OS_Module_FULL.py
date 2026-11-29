@@ -11,7 +11,8 @@ pass
 
 
 # --- slide 4 and 5
-pass
+##  Create a new directory
+pass # name of new folder
 # Only works if the directory does NOT exist, otherwise error if it does
 
 
@@ -33,6 +34,10 @@ pass
 # --- Slide 7
 ## Let's create a file in directory we created above
 
+pass # The directory to the 'MyFolder' path
+pass # Show all directories inside 'MyFolder'
+
+## Let's visit every subdirectory in 'MyFolder' and create a text file inside it
 pass
 
 
@@ -46,7 +51,16 @@ Create a directory called 'payments' and 'expenses' in each directory called Jan
     For example the Jan directory will contain 'payments' and 'expenses' directories
     
     Hint: Use a loop with listdir like we did above then create a nested loop inside that builds a path to each directory
+    
+          Include a way to check for directories that already exist in order to avoid errors
 """
+folders = ['payments', 'expenses']
+
+# 1) Loop through directories inside 'MyFolder'
+# 2) Nested loop - loop through the items in the list
+# 3) Build a path to each item in the lsit
+# 4) Use a conditional to create a directory ONLY if the directory does NOT exist
+
 pass
 
 
