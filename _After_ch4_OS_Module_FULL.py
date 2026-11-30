@@ -2,44 +2,59 @@ import os
 
 # --- Slide 3
 # Get user's home directory (the ~ sets the system path to the home directory)
-pass
-
-
+home = os.path.expanduser("~") # ~ means look for the home directory
+print(home)
 
 # # Build Desktop path by combining the home directory with the Desktop directory
-pass
+desktop_path = os.path.join(home, "Desktop")
+print(desktop_path)
 
 
 # --- slide 4 and 5
 ##  Create a new directory
-pass # name of new folder
-# Only works if the directory does NOT exist, otherwise error if it does
+folder_name =  "New_Folder" # name of new folder
+folder_path = os.path.join(desktop_path, folder_name)
+print(folder_path)
 
+# os.mkdir(folder_path) # Only works if the directory does NOT exist, otherwise error if it does
 
 
 ## Avoid errors by checking if the directory already exists
-pass
-
-
+if not os.path.exists(folder_path):
+    os.mkdir(folder_path)
+else:
+    print("Directory already exists")
 
 
 # --- slide 6
 ## Create subdirectories from a list
+dirs = ['Jan', 'Feb', 'March', 'April']
 
-dirs = ['Jan', 'Feb', 'March']
+for d in dirs:
+    new_path = os.path.join(folder_path, d)
+    print(new_path) # Check the path exists
 
-pass
+    if not os.path.exists(new_path):
+        os.mkdir(new_path)
+    else:
+        print("Already Exist")
 
 
 # --- Slide 7
 ## Let's create a file in directory we created above
 
-pass # The directory to the 'MyFolder' path
-pass # Show all directories inside 'MyFolder'
+base_path = os.path.join(folder_path) # The directory to the 'MyFolder' path
+print(os.listdir(base_path)) # Show all directories inside 'MyFolder'
+
+dir_list = os.listdir(base_path)
 
 ## Let's visit every subdirectory in 'MyFolder' and create a text file inside it
-pass
+for d in dir_list:
 
+    path = os.path.join(base_path, d, 'new_file.txt')
+
+    with open(path, 'w') as f:
+        f.write('Hello I am here')
 
 
 # --- Slide 9 (YOUR TURN)
@@ -73,13 +88,13 @@ pass
 #    This one starts a speech engine and converts text to sppech
 text = "Python can ask Windows to speak this text out loud."
 
-os.system(
-    'powershell -Command "'
-    'Add-Type -AssemblyName System.Speech; '
-    '$speaker = New-Object System.Speech.Synthesis.SpeechSynthesizer; '
-    f'$speaker.Speak(\'{text}\')'
-    '"'
-)
+# os.system(
+#     'powershell -Command "'
+#     'Add-Type -AssemblyName System.Speech; '
+#     '$speaker = New-Object System.Speech.Synthesis.SpeechSynthesizer; '
+#     f'$speaker.Speak(\'{text}\')'
+#     '"'
+# )
 
 ## 2) This one restarts the computer
 ##  NOTE!! This will actually restat the computer!
