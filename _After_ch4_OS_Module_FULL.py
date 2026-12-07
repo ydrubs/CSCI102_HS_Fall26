@@ -71,6 +71,7 @@ Create a directory called 'payments' and 'expenses' in each directory called Jan
 """
 folders = ['payments', 'expenses', 'debt', 'vacation']
 
+
 # 1) Loop through directories inside 'MyFolder'
 # 2) Nested loop - loop through the items in the list
 # 3) Build a path to each item in the list
