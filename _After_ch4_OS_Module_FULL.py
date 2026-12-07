@@ -69,25 +69,29 @@ Create a directory called 'payments' and 'expenses' in each directory called Jan
     
           Include a way to check for directories that already exist in order to avoid errors
 """
-folders = ['payments', 'expenses']
+folders = ['payments', 'expenses', 'debt', 'vacation']
 
 # 1) Loop through directories inside 'MyFolder'
 # 2) Nested loop - loop through the items in the list
-# 3) Build a path to each item in the lsit
+# 3) Build a path to each item in the list
 # 4) Use a conditional to create a directory ONLY if the directory does NOT exist
 
-pass
-
-
-
-
+# for d in os.listdir(base_path):
+#     print(d)
+#
+#     for folder in folders:
+#         path = os.path.join(base_path, d, folder)
+#
+#         if not os.path.exists(path):
+#             os.mkdir(path)
+#
 
 ## Other interesting thing you can do with the OS module ##
 
 # 1) You can call powershell commands from Python.
 #    This one starts a speech engine and converts text to sppech
-text = "Python can ask Windows to speak this text out loud."
-
+# text = "How is your day today yoyoyoyoyo"
+#
 # os.system(
 #     'powershell -Command "'
 #     'Add-Type -AssemblyName System.Speech; '
